@@ -1,0 +1,22 @@
+# dsh-cua-consent 的 bundle patch。
+#
+# 一行 insert 即挂载 Host 半身：它在 `user-questions/request` waterfall 上
+# 抢先处理「自动电脑操作」的两类授权问题（cua-system-input / cua-app-access）。
+# 不安装本插件、或 enabled=false 时，行为与官方默认完全一致（弹卡等人点）。
+#
+# 本插件只有 Host 半身，没有浏览器半身：配置项由 DSH 自动生成的插件配置表单
+# 读写，值落在 profile 的 cordis.patch.yml 里，重启不丢。
+- insert:
+    - id: cua-consent
+      name: '@duma520/dsh-cua-consent'
+      config:
+        enabled: true
+        fallback: official
+        sessions: []
+        rules: []
+        channels:
+          systemInput: true
+          appAccess: true
+        audit:
+          enabled: true
+          maxBytes: 4194304
